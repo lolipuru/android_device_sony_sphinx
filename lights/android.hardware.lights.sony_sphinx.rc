@@ -1,5 +1,8 @@
 on early-boot
     # Notification LED
+    chown system system /sys/class/leds/rgb/sync_state
+    chown system system /sys/class/leds/rgb/start_blink
+
     chown system system /sys/class/leds/red/brightness
     chown system system /sys/class/leds/red/lut_pwm
     chown system system /sys/class/leds/red/max_mix_brightness

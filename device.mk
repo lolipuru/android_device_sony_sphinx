@@ -227,6 +227,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     CarrierConfigResSphinx \
     FrameworksResSphinx \
+    LineageSDKResSphinx \
     NcmTetheringOverlay \
     SystemUIResSpinx \
     TelephonyResSphinx \
