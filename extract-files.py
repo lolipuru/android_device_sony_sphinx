@@ -121,6 +121,12 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .regex_replace('libhalsensor.adux1050.somc.so\n', ''),
+    (
+        'vendor/bin/hw/illumination_service',
+        'vendor/lib/hw/lights.default.so',
+        'vendor/lib64/hw/lights.default.so',
+    ): blob_fixup()
+        .remove_needed('android.hardware.light@2.0.so'),
 }
 
 module = ExtractUtilsModule(
