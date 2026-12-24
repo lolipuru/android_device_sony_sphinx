@@ -1610,6 +1610,14 @@ vendor/lib64/libqcodec2.so|423e01a8a722c0712b31a26d6e66f6e21a287666
 vendor/lib64/libstagefright_hdcp.so|c25afc7814532ab18669b87213ab149aa8cfd54f
 vendor/odm/etc/media_profiles_V1_0.xml:odm/etc/media_profiles_V1_0.xml|75f0e0aa8fab397f598421eff875f3de6452be87
 
+# Media - Venus firmware from J9110 55.2.A.4.332
+vendor/firmware/venus.b00|1bca2775f9db73bc52bcb29f7df739feecda9cd6
+vendor/firmware/venus.b01|a5137613aff1f5586c3b9b5a8d07b79cf1dd6a3c
+vendor/firmware/venus.b02|b121b201f3d231e85b5f3d7a7ad17989b8d571f7
+vendor/firmware/venus.b03|e578de8c67da72cb94927b3c3a9975c359c3c4cf
+vendor/firmware/venus.b04|c1756e0567d10a1173f481cd367ff4637b2dd77f
+vendor/firmware/venus.mdt|f49cc9b65c3291d0ae25ae520e62da6c10d10ebf
+
 # Native public libraries
 vendor/etc/public.libraries.txt
 
