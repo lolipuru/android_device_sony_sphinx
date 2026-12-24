@@ -140,13 +140,18 @@ on boot
     chmod 0660 /sys/devices/virtual/water_detection/wdet/wdet_polling_restart
     chown system audio /sys/class/leds/vibrator/activate
     chmod 0660 /sys/class/leds/vibrator/activate
+    chown system audio /sys/class/leds/vibrator/play_mode
+    chmod 0660 /sys/class/leds/vibrator/play_mode
+    chown system audio /sys/class/leds/vibrator/state
+    chmod 0440 /sys/class/leds/vibrator/state
 
 on post-fs-data
 # backlight
     chown system system /sys/class/backlight/panel0-backlight/brightness
 
 # Haptics vibrator
-    chown system system /sys/class/leds/vibrator/play_mode
+    chown system audio /sys/class/leds/vibrator/play_mode
+    chmod 0660 /sys/class/leds/vibrator/play_mode
     chown system system /sys/class/leds/vibrator/vmax_mv
     chown system system /sys/class/leds/vibrator/wf_samp
     chown system system /sys/class/leds/vibrator/wf_rep_count
