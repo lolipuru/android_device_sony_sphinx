@@ -122,6 +122,8 @@ vendor/etc/audio_io_policy.conf
 vendor/etc/audio_platform_info.xml
 vendor/etc/audio_tuning_mixer_tavil.txt
 vendor/etc/audio_tuning_mixer.txt
+vendor/etc/dsx_param_file.bin
+vendor/etc/media_vib/media_vib_params_rev3
 vendor/etc/mixer_paths_tavil.xml
 vendor/etc/sound_trigger_mixer_paths_wcd9340.xml
 vendor/etc/sound_trigger_mixer_paths.xml
