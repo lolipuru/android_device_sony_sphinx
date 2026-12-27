@@ -1,0 +1,5 @@
+<permissions>
+    <privapp-permissions package="com.xperia.settings.audio">
+        <permission name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    </privapp-permissions>
+</permissions>
