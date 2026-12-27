@@ -58,6 +58,7 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.ims.rcsconfig@1.1',
         'vendor.qti.imsrtpservice@3.0',
         'vendor.somc.hardware.miscta@1.0',
+        'libmmosal',
     ): lib_fixup_vendor_suffix,
 }
 
