@@ -49,4 +49,23 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/dynamic_vibration_header">
+
+        <SwitchPreference
+            android:key="pref_media_vib"
+            android:title="@string/media_vib_title"
+            android:summary="@string/media_vib_desc"
+            android:defaultValue="false" />
+
+        <ListPreference
+            android:key="pref_media_vib_level"
+            android:title="@string/media_vib_level_title"
+            android:entries="@array/media_vib_level_entries"
+            android:entryValues="@array/media_vib_level_values"
+            android:defaultValue="2"
+            android:summary="%s"
+            android:dependency="pref_media_vib" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

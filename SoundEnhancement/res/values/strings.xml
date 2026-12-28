@@ -39,4 +39,20 @@
     <string name="sound_quality_header">Sound Quality</string>
     <string name="dsee_hx_title">DSEE HX</string>
     <string name="dsee_hx_desc">Upscale compressed audio to near high-resolution quality on wired and USB headphones</string>
+
+    <!-- Dynamic Vibration -->
+    <string name="dynamic_vibration_header">Dynamic Vibration</string>
+    <string name="media_vib_title">Dynamic Vibration</string>
+    <string name="media_vib_desc">Synchronize vibration with music and video playback</string>
+    <string name="media_vib_level_title">Vibration strength</string>
+    <string-array name="media_vib_level_entries">
+        <item>Soft</item>
+        <item>Standard</item>
+        <item>Powerful</item>
+    </string-array>
+    <string-array name="media_vib_level_values">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

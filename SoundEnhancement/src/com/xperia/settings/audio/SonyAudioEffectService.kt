@@ -6,18 +6,25 @@
 package com.xperia.settings.audio
 
 import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.database.ContentObserver
+import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.media.audiofx.AudioEffect
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemProperties
 import android.provider.Settings
 import android.util.Log
 import java.lang.reflect.Method
+import java.util.Locale
 import java.util.UUID
+import kotlin.math.pow
 
 class SonyAudioEffectService : Service() {
 
@@ -36,8 +43,17 @@ class SonyAudioEffectService : Service() {
         const val KEY_SFORCE = "sony_audio_sforce"
         const val KEY_XLOUD = "sony_audio_xloud"
         const val KEY_DSEE_HX = "sony_audio_dsee_hx"
+        const val KEY_MEDIA_VIB = "sony_audio_media_vib"
+        const val KEY_MEDIA_VIB_LEVEL = "sony_audio_media_vib_level"
 
         const val PARAM_DSEE_HX_STATE = "dsee_hx_state"
+        private const val PARAM_MEDIA_VIB = "somc.media_vibration"
+        private const val PARAM_MEDIA_VIB_VOL_IDX = "somc.media_vibration_vol_idx"
+        private const val PARAM_MEDIA_VIB_AUD_VOL = "somc.media_vibration_audio_volume"
+        private const val PARAM_SCREEN_STATE = "screen_state"
+
+        private const val ACTION_VOLUME_CHANGED = "android.media.VOLUME_CHANGED_ACTION"
+        private const val EXTRA_VOLUME_STREAM_TYPE = "android.media.EXTRA_VOLUME_STREAM_TYPE"
     }
 
     private var sonyBundleEffect: AudioEffect? = null
@@ -53,6 +69,26 @@ class SonyAudioEffectService : Service() {
         }
     }
 
+    private val systemStateReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            when (intent.action) {
+                Intent.ACTION_SCREEN_OFF -> {
+                    audioManager?.setParameters("$PARAM_SCREEN_STATE=off")
+                }
+                Intent.ACTION_SCREEN_ON -> {
+                    audioManager?.setParameters("$PARAM_SCREEN_STATE=on")
+                    pushMediaVibrationVolume()
+                }
+                ACTION_VOLUME_CHANGED -> {
+                    val streamType = intent.getIntExtra(EXTRA_VOLUME_STREAM_TYPE, -1)
+                    if (streamType == AudioManager.STREAM_MUSIC) {
+                        pushMediaVibrationVolume()
+                    }
+                }
+            }
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         audioManager = getSystemService(AudioManager::class.java)
@@ -64,7 +100,20 @@ class SonyAudioEffectService : Service() {
             registerContentObserver(Settings.Secure.getUriFor(KEY_SFORCE), false, settingsObserver)
             registerContentObserver(Settings.Secure.getUriFor(KEY_XLOUD), false, settingsObserver)
             registerContentObserver(Settings.Secure.getUriFor(KEY_DSEE_HX), false, settingsObserver)
+            registerContentObserver(Settings.Secure.getUriFor(KEY_MEDIA_VIB), false, settingsObserver)
+            registerContentObserver(Settings.Secure.getUriFor(KEY_MEDIA_VIB_LEVEL), false, settingsObserver)
         }
+
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(ACTION_VOLUME_CHANGED)
+        }
+        registerReceiver(systemStateReceiver, filter, Context.RECEIVER_EXPORTED)
+
+        val powerManager = getSystemService(PowerManager::class.java)
+        val screenState = if (powerManager?.isInteractive != false) "on" else "off"
+        audioManager?.setParameters("$PARAM_SCREEN_STATE=$screenState")
 
         updateEffectsFromSettings()
         Log.d(TAG, "Service started, Sony effects mapped to correct parameters.")
@@ -106,13 +155,45 @@ class SonyAudioEffectService : Service() {
         }
     }
 
+    private fun computeMediaVolumeLinear(): Float {
+        val am = audioManager ?: return 1.0f
+        val vol = am.getStreamVolume(AudioManager.STREAM_MUSIC)
+        val maxVol = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+        if (vol <= 0 || maxVol <= 0 || am.isStreamMute(AudioManager.STREAM_MUSIC)) {
+            return 0.0f
+        }
+
+        val db = am.getStreamVolumeDb(
+            AudioManager.STREAM_MUSIC,
+            vol,
+            AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
+        )
+        val linear = if (db.isFinite()) {
+            10.0.pow(db / 20.0).toFloat()
+        } else {
+            vol.toFloat() / maxVol.toFloat()
+        }
+        return linear.coerceIn(0.05f, 1.0f)
+    }
+
+    private fun pushMediaVibrationVolume() {
+        val volStr = String.format(Locale.US, "%.4f", computeMediaVolumeLinear())
+        audioManager?.setParameters("$PARAM_MEDIA_VIB_AUD_VOL=$volStr")
+    }
+
     private fun updateEffectsFromSettings() {
         val clearAudio = Settings.Secure.getInt(contentResolver, KEY_CLEARAUDIO, 0) == 1
         val sforce = Settings.Secure.getInt(contentResolver, KEY_SFORCE, 0) == 1
         val xloud = Settings.Secure.getInt(contentResolver, KEY_XLOUD, 0) == 1
         val dseeHx = Settings.Secure.getInt(contentResolver, KEY_DSEE_HX, -1)
+        val mediaVib = Settings.Secure.getInt(contentResolver, KEY_MEDIA_VIB, 0).coerceIn(0, 1)
+        val mediaVibLevel = Settings.Secure.getInt(contentResolver, KEY_MEDIA_VIB_LEVEL, 2).coerceIn(1, 3)
+        val volStr = String.format(Locale.US, "%.4f", computeMediaVolumeLinear())
 
-        Log.d(TAG, "Applying Sound Profiles -> ClearAudio+: $clearAudio, S-Force: $sforce, xLOUD: $xloud, DSEE HX: $dseeHx")
+        Log.d(
+            TAG,
+            "Applying Sound Profiles -> ClearAudio+: $clearAudio, S-Force: $sforce, xLOUD: $xloud, DSEE HX: $dseeHx, MediaVib: $mediaVib (lvl=$mediaVibLevel, vol=$volStr)"
+        )
 
         setSonyParameter(PARAM_CLEAR_AUDIO_PLUS_ON, clearAudio)
         setSonyParameter(PARAM_SFORCE_ON, sforce)
@@ -121,6 +202,10 @@ class SonyAudioEffectService : Service() {
         if (dseeHx == 0 || dseeHx == 1) {
             audioManager?.setParameters("$PARAM_DSEE_HX_STATE=$dseeHx")
         }
+
+        audioManager?.setParameters(
+            "$PARAM_MEDIA_VIB=$mediaVib;$PARAM_MEDIA_VIB_VOL_IDX=$mediaVibLevel;$PARAM_MEDIA_VIB_AUD_VOL=$volStr"
+        )
     }
 
     private fun setSonyParameter(paramId: Int, enabled: Boolean) {
@@ -153,6 +238,7 @@ class SonyAudioEffectService : Service() {
     }
 
     override fun onDestroy() {
+        unregisterReceiver(systemStateReceiver)
         contentResolver.unregisterContentObserver(settingsObserver)
         sonyBundleEffect?.apply {
             enabled = false
