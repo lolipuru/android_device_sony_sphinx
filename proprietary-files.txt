@@ -100,7 +100,7 @@ vendor/lib/libqtigef.so
 vendor/lib/librebuffering.so
 vendor/lib/libsnpe_dsp_domains_v2.so;DISABLE_CHECKELF
 vendor/lib/libSNPE.so
-vendor/lib/libsonydseehxwrapper.so
+vendor/lib/libsonydseehxwrapper.so|1523a2a61422dad8a915c8a500a1b3612089dc05
 vendor/lib/libsymphony-cpu.so
 vendor/lib/libznr.so;DISABLE_CHECKELF
 vendor/lib64/libacdb-fts.so
@@ -113,7 +113,7 @@ vendor/lib64/libaudioalsa.so
 vendor/lib64/libaudioparsers.so
 vendor/lib64/libqtigef.so
 vendor/lib64/librebuffering.so
-vendor/lib64/libsonydseehxwrapper.so
+vendor/lib64/libsonydseehxwrapper.so|3855fcabbfd21142e54ad7ce54bb41b917d8a86a
 
 # Audio (Config)
 vendor/etc/audio_effects.conf
@@ -122,7 +122,13 @@ vendor/etc/audio_io_policy.conf
 vendor/etc/audio_platform_info.xml
 vendor/etc/audio_tuning_mixer_tavil.txt
 vendor/etc/audio_tuning_mixer.txt
-vendor/etc/dsx_param_file.bin
+vendor/etc/DrangeparaAAC128.bin|160a375c1dc04cbb6f8dfb76f2b1bd22b5c2f70e
+vendor/etc/DrangeparaAAC256.bin|293a4a060fb4cf720e95929bd28c4e4c9fadf33b
+vendor/etc/DrangeparaAAC64.bin|398a0dace85b10080377096925ad8b7317281bfd
+vendor/etc/DrangeparaMP3_128.bin|953c87b2a9382c941c7a2f44b977af6e9d81cbbb
+vendor/etc/DrangeparaMP3_160.bin|db46e49f40f9aebe370eb06b715173778795cd31
+vendor/etc/DrangeparaMP3_192.bin|7a904a394dfe23cc4ae21c398f48f8e544846e72
+vendor/etc/dsx_param_file.bin|d2395fcce4852b5c750f5135eba7bc8cec350a8b
 vendor/etc/media_vib/media_vib_params_rev3
 vendor/etc/mixer_paths_tavil.xml
 vendor/etc/sound_trigger_mixer_paths_wcd9340.xml

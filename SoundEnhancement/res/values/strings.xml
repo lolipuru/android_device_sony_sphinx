@@ -37,8 +37,8 @@
 
     <!-- Sound Quality -->
     <string name="sound_quality_header">Sound Quality</string>
-    <string name="dsee_hx_title">DSEE HX</string>
-    <string name="dsee_hx_desc">Upscale compressed audio to near high-resolution quality on wired and USB headphones</string>
+    <string name="dsee_hx_title">DSEE Ultimate</string>
+    <string name="dsee_hx_desc">Upscale compressed audio to near high-resolution quality using AI</string>
 
     <!-- Dynamic Vibration -->
     <string name="dynamic_vibration_header">Dynamic Vibration</string>

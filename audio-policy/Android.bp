@@ -1,0 +1,31 @@
+// Copyright (C) 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "libaudiopolicymanagercustom",
+    defaults: ["system_android_media_audio_common_types_cpp_shared"],
+    srcs: [
+        "SonyPolicyManager.cpp",
+    ],
+    shared_libs: [
+        "libaudiopolicymanagerdefault",
+        "libaudiopolicycomponents",
+        "libaudiopolicy",
+        "libaudiofoundation_system",
+        "libaudiobase",
+        "libcutils",
+        "liblog",
+        "libutils",
+        "libmedia_helper",
+        "libaudioclient_aidl_conversion",
+        "audioclient-types-aidl-cpp",
+        "audiopolicy-aidl-cpp",
+        "framework-permission-aidl-cpp",
+    ],
+    header_libs: [
+        "libaudiopolicycommon",
+        "libaudiopolicyengine_interface_headers",
+        "libaudiopolicymanager_interface_headers",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
