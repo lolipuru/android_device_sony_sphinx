@@ -1627,17 +1627,8 @@ vendor/lib64/libhexagon_nn_stub.so|a3676113882842116279fe902af00e630ec1778c
 vendor/lib64/libnpu.so|91f98df1d1b1f6944d9dd63ec94af77889acf6aa
 
 # NFC
-vendor/bin/hw/android.hardware.nfc@1.1-service
-vendor/etc/init/android.hardware.nfc@1.1-service.rc
 vendor/etc/init/init.nfc.rc
-vendor/etc/libnfc-nci.conf
-vendor/etc/libnfc-nxp-octopus.conf
-vendor/etc/libnfc-nxp.conf
-vendor/lib/nfc_nci_nxp.so
-vendor/lib/vendor.nxp.eventprocessor@1.0.so
 vendor/lib64/libpn557_fw.so
-vendor/lib64/nfc_nci_nxp.so
-vendor/lib64/vendor.nxp.eventprocessor@1.0.so
 
 # Peripheral manager - from 55.2.A.4.332
 vendor/bin/pm-proxy|a9ed48eb4738a848a1f73ca7873a35023eac6463
