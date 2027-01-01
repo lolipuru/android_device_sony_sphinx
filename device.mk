@@ -85,6 +85,8 @@ PRODUCT_PACKAGES += \
     tinymix \
     sound_trigger.primary.msmnile
 
+$(call soong_config_set,somcaudio,sony_audio_extn,true)
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_configs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_configs.xml \
     $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
